@@ -13,6 +13,7 @@ if status is-interactive
 
 	set -gx EDITOR "nvim"
 	set -gx VISUAL "nvim"
+	set -gx COLORTERM "truecolor"
 
 	#FZF setup
 	fzf --fish | source
@@ -86,7 +87,7 @@ if status is-interactive
 	    echo -e "\n"$arrow_color"❯ "$normal
 	end
 
-# Fish theme config
+	# Fish theme config
 	fish_config theme choose "TokyoNight Night"
 
 	# Standard aliases
@@ -95,10 +96,15 @@ if status is-interactive
 	alias vi="nvim"
 	alias grep="rg --smart-case"
 	alias find="fd --hidden"
+
+	# Zoxide config
+	set -gx _ZO_DATA_DIR ./local/share/zoxide
+
+	zoxide init | source
 end
 
 if status is-interactive
 	and not set -q ZELLIJ
-	exec zellij
+	zellij attach dev --create
 end
 
